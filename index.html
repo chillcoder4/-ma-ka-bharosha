@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magic Fire Hands</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PHASE 1 -->
+    <div id="startup-screen" class="screen active">
+        <div id="logo-wrap">
+            <img id="logo" src="log.jpg" alt="Logo" draggable="false">
+        </div>
+        <div id="controls" class="glass-box">
+            <p id="vol-label">Complete to karo</p>
+            <div class="slider-wrap">
+                <div class="slider-bg">
+                    <div id="slider-fill"></div>
+                </div>
+                <input type="range" id="vol-range" min="0" max="100" value="0">
+            </div>
+            <span id="vol-pct">0%</span>
+            <button id="start-btn" disabled>▶  S T A R T</button>
+        </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div id="cam-screen" class="screen">
+        <video id="cam" playsinline autoplay muted></video>
+        <canvas id="fx"></canvas>
+        <p id="hint">👋 Apna haath camera ke saamne lao</p>
+        <div id="info-btn"><span class="dot"></span><span class="bar"></span></div>
+        <div id="info-panel" class="panel-hidden">
+            <div class="panel-bg"></div>
+            <div class="panel-body">
+                <h2>🔥 Magic Fire Hands</h2>
+                <p class="sub">AI Hand Tracking Experience</p>
+                <hr>
+                <h3>Developer</h3>
+                <p><b>Jaswant</b></p>
+                <p>📸 <a href="https://instagram.com/jaswant_0707" target="_blank">@jaswant_0707</a></p>
+                <p>📧 <a href="mailto:jaswanty132@gmail.com">jaswanty132@gmail.com</a></p>
+                <button id="close-info">✕ Close</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="fire-snd" src="ma.m4a" loop preload="auto"></audio>
+
+    <script>
+    // Load MediaPipe dynamically — never blocks first paint
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js";
+    s.onload=()=>{const m=document.createElement("script");m.src="script.js";document.body.appendChild(m)};
+    document.head.appendChild(s);
+    </script>
+</body>
+</html>

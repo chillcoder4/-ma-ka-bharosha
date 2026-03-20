@@ -1,0 +1,116 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#080c18;color:#fff;
+  font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation}
+
+/* ─── screens ─── */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;opacity:0;pointer-events:none;
+  transition:opacity .45s ease;will-change:opacity;contain:layout style}
+.screen.active{opacity:1;pointer-events:all}
+
+/* ─── phase 1: start ─── */
+#startup-screen{z-index:10;background:radial-gradient(ellipse at 50% 40%,#141c32,#080c18)}
+
+/* logo — ONLY uses transform (GPU layer, no layout) */
+#logo-wrap{position:absolute;top:50%;left:50%;width:clamp(120px,28vmin,200px);aspect-ratio:1;
+  transform:translate(-50%,-50%) translateY(-150vh);will-change:transform;contain:layout}
+#logo{width:100%;height:100%;object-fit:cover;border-radius:50%;
+  box-shadow:0 0 30px rgba(59,130,246,.3);pointer-events:none}
+
+.bounce{animation:drop 2s cubic-bezier(.22,.68,.31,1.02) forwards}
+@keyframes drop{
+  0%  {transform:translate(-50%,-50%) translateY(-150vh) scale(1)}
+  32% {transform:translate(-50%,-50%) translateY(0)       scale(1)}
+  42% {transform:translate(-50%,-50%) translateY(8vh)     scaleY(.78) scaleX(1.12)}
+  54% {transform:translate(-50%,-50%) translateY(-18vh)   scale(1)}
+  66% {transform:translate(-50%,-50%) translateY(4vh)     scaleY(.9) scaleX(1.06)}
+  76% {transform:translate(-50%,-50%) translateY(-8vh)    scale(1)}
+  86% {transform:translate(-50%,-50%) translateY(2vh)     scaleY(.96)}
+  100%{transform:translate(-50%,-50%) translateY(0)       scale(1)}
+}
+
+/* controls glass card */
+.glass-box{position:absolute;bottom:max(12%,60px);display:flex;flex-direction:column;
+  align-items:center;gap:12px;background:rgba(255,255,255,.04);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:24px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.07);
+  width:min(86%,360px);transition:opacity .35s,transform .35s;will-change:opacity,transform}
+.glass-box.hide{opacity:0;transform:translateY(24px);pointer-events:none}
+
+#vol-label{font-size:clamp(.9rem,2.8vw,1.15rem);font-weight:600;text-align:center;
+  text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* slider */
+.slider-wrap{position:relative;width:100%;height:12px;border-radius:6px}
+.slider-bg{position:absolute;inset:0;border-radius:6px;background:#1a2236;overflow:hidden}
+#slider-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#06d6a0);
+  border-radius:6px;transition:width 30ms linear}
+#vol-range{position:absolute;inset:0;width:100%;height:100%;-webkit-appearance:none;
+  appearance:none;background:transparent;cursor:pointer;z-index:2;margin:0}
+#vol-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;
+  border-radius:50%;background:#fff;box-shadow:0 0 10px #3b82f6;border:2px solid #3b82f6}
+#vol-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;
+  box-shadow:0 0 10px #3b82f6;border:2px solid #3b82f6}
+
+#vol-pct{font-size:1.05rem;font-weight:700;color:#06d6a0}
+
+#start-btn{padding:13px 38px;font-size:clamp(1.1rem,3.5vw,1.5rem);font-weight:800;
+  letter-spacing:3px;color:#fff;background:linear-gradient(135deg,#10b981,#059669);
+  border:none;border-radius:50px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(16,185,129,.25);opacity:.2;
+  transition:opacity .3s,box-shadow .3s,transform .15s;will-change:transform}
+#start-btn:not([disabled]){opacity:1;animation:glow 2s ease-in-out infinite}
+#start-btn:not([disabled]):active{transform:scale(.93)}
+@keyframes glow{0%,100%{box-shadow:0 6px 20px rgba(16,185,129,.3)}
+  50%{box-shadow:0 10px 36px rgba(16,185,129,.65)}}
+
+/* ─── phase 2: camera ─── */
+#cam-screen{z-index:5;background:#000}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scaleX(-1);z-index:1;background:#000}
+#fx{position:absolute;inset:0;width:100%;height:100%;
+  transform:scaleX(-1);z-index:2;pointer-events:none}
+
+#hint{position:absolute;top:clamp(16px,4vh,44px);z-index:20;
+  font-size:clamp(.9rem,3vw,1.3rem);background:rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:8px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
+  pointer-events:none;transition:opacity .4s}
+
+/* about/info btn — pure CSS */
+#info-btn{position:absolute;bottom:20px;right:20px;width:46px;height:46px;
+  cursor:pointer;z-index:20;background:rgba(255,255,255,.08);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);transition:transform .2s}
+#info-btn:active{transform:scale(.9)}
+.dot{width:5px;height:5px;background:#fff;border-radius:50%}
+.bar{width:5px;height:14px;background:#fff;border-radius:3px}
+
+/* info panel */
+#info-panel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;
+  justify-content:center;transition:opacity .25s}
+#info-panel.panel-hidden{opacity:0;pointer-events:none}
+.panel-bg{position:absolute;inset:0;background:rgba(0,0,0,.8)}
+.panel-body{position:relative;z-index:1;background:linear-gradient(150deg,#1a253d,#0d1224);
+  padding:clamp(20px,4vw,36px);border-radius:18px;text-align:center;
+  border:1px solid rgba(255,255,255,.06);box-shadow:0 20px 50px rgba(0,0,0,.5);
+  width:min(88%,360px);animation:popIn .25s ease}
+@keyframes popIn{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
+.panel-body h2{color:#3b82f6;margin-bottom:4px;font-size:clamp(1.2rem,3.5vw,1.6rem)}
+.panel-body h3{color:#06d6a0;margin-bottom:6px;font-size:1rem}
+.panel-body .sub{color:#64748b;font-size:.85rem;margin-bottom:4px}
+.panel-body hr{border:0;height:1px;background:rgba(255,255,255,.06);margin:14px 0}
+.panel-body p{margin:5px 0;font-size:clamp(.85rem,2.5vw,1rem);color:#cbd5e1}
+.panel-body a{color:#60a5fa;text-decoration:none}
+#close-info{margin-top:16px;padding:9px 26px;border:none;border-radius:8px;
+  background:#ef4444;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:background .2s}
+#close-info:hover,#close-info:active{background:#dc2626}
+
+@media(max-width:480px){
+  .glass-box{padding:18px 14px;gap:10px}
+  #info-btn{width:40px;height:40px;bottom:14px;right:14px}
+  .dot{width:4px;height:4px}.bar{width:4px;height:12px}
+}
